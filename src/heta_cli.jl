@@ -60,6 +60,9 @@ end
       log_mode::String = "error",
       log_path::String = "build.log",
       log_level::String = "info",
+      log_format::String = "text",
+      audit::Bool = false,
+      audit_config::Union{String, Nothing} = nothing,
       debug::Bool = false,
       dist_dir::String = "dist",
       meta_dir::String = "meta",
@@ -81,6 +84,12 @@ Arguments:
 - `log_mode` : log mode. Default is `"error"`
 - `log_path` : path to the log file. Default is `"build.log"`
 - `log_level` : log level to display. Default is `"info"`
+- `log_format` : log file format: `"text"` (default) or `"json"`. Does not change console output.
+- `audit` : run the model audit after compilation and export. Default is `false`.
+  Writes `audit-report.md` in `target_dir`.
+- `audit_config` : YAML configuration path used when `audit=true`, relative to
+  `target_dir` or absolute. Default is `nothing`, which preserves the declaration's
+  `auditConfig` setting. Supplying a path does not enable the audit by itself.
 - `debug` : turn on debug mode. Default is `false`
 - `dist_dir` : directory path, where to write distributives to. Default is `"dist"`
 - `meta_dir` : meta directory path. Default is `"meta"`
@@ -95,6 +104,9 @@ function heta_build(
   log_mode::String = "error",
   log_path::String = "build.log",
   log_level::String = "info",
+  log_format::String = "text",
+  audit::Bool = false,
+  audit_config::Union{String, Nothing} = nothing,
   debug::Bool = false,
   dist_dir::String = "dist",
   meta_dir::String = "meta",
@@ -114,6 +126,9 @@ function heta_build(
   log_mode != "error" && push!(options_array, "--log-mode", log_mode)
   log_path != "build.log" && push!(options_array, "--log-path", log_path)
   log_level != "info" && push!(options_array, "--log-level", log_level)
+  log_format != "text" && push!(options_array, "--log-format", log_format)
+  audit && push!(options_array, "--audit")
+  !isnothing(audit_config) && push!(options_array, "--audit-config", audit_config)
   debug && push!(options_array, "--debug")
   dist_dir != "dist" && push!(options_array, "--dist-dir", dist_dir)
   meta_dir != "meta" && push!(options_array, "--meta-dir", meta_dir)
