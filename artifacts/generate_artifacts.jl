@@ -34,7 +34,7 @@ for platform in platforms
 
   arch = platform.tags["arch"]
   if arch == "x86_64"
-    arch = os != "macos" ? "x64" : "arm64"
+    arch = "x64"
   elseif arch == "aarch64"  
     arch = "arm64"
   else
