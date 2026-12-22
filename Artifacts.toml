@@ -44,12 +44,12 @@ os = "windows"
     url = "https://github.com/hetalang/heta-compiler/releases/download/v0.12.4/heta-compiler-windows-x64.tar.gz"
 [[heta_app]]
 arch = "x86_64"
-git-tree-sha1 = "a25fbaf4c0b7aff45a15d946c9067c90a95acbe4"
+git-tree-sha1 = "3f3c03ea0c9bc36df864a50c41eb140ab2ee1d04"
 os = "macos"
 
     [[heta_app.download]]
-    sha256 = "c88ada26b18cd790d557601bd564bc1d901bb202b842c2bf26a1cbead7821c24"
-    url = "https://github.com/hetalang/heta-compiler/releases/download/v0.12.4/heta-compiler-macos-arm64.tar.gz"
+    sha256 = "bb1efd835b89485020e2e186ce30b29af9c6348b36fe5941c64f6974d8160eaa"
+    url = "https://github.com/hetalang/heta-compiler/releases/download/v0.12.4/heta-compiler-macos-x64.tar.gz"
 [[heta_app]]
 arch = "aarch64"
 git-tree-sha1 = "a25fbaf4c0b7aff45a15d946c9067c90a95acbe4"
