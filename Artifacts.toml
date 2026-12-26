@@ -18,43 +18,43 @@ git-tree-sha1 = "751721bc28ad8dc367ed998c804a0e1dfedc1b3b"
 
 [[heta_app]]
 arch = "x86_64"
-git-tree-sha1 = "ed41f76c602981122cc0f4f0e72ae202b7e33f83"
+git-tree-sha1 = "ce0c3790889ffb90f8cb1cdb07c4c50a8157ceb2"
 libc = "glibc"
 os = "linux"
 
     [[heta_app.download]]
-    sha256 = "66747fa73787821ebe3308b94c284aeab4986307e55648f77dbfc8e729709b26"
-    url = "https://github.com/hetalang/heta-compiler/releases/download/v0.12.4/heta-compiler-linux-x64.tar.gz"
+    sha256 = "df00ff708c4007df29e284758b90307bff1c58447f01eaa6724bd5b7a3e8d585"
+    url = "https://github.com/hetalang/heta-compiler/releases/download/v0.12.5/heta-compiler-linux-x64.tar.gz"
 [[heta_app]]
 arch = "aarch64"
-git-tree-sha1 = "124cb38a910577c37a2f0f989b2894f27feb2c1a"
+git-tree-sha1 = "760c3b0ca5d5b6e3a1a1b272ea23389b0e8e3a44"
 libc = "glibc"
 os = "linux"
 
     [[heta_app.download]]
-    sha256 = "000e495651f6695d0651b876cfdd0f718d712fef877c839353728c7d58ac0365"
-    url = "https://github.com/hetalang/heta-compiler/releases/download/v0.12.4/heta-compiler-linux-arm64.tar.gz"
+    sha256 = "1a006cc9894447791a19a8bb22206bf4989cec8fd7955bb55c070fd514bd9a58"
+    url = "https://github.com/hetalang/heta-compiler/releases/download/v0.12.5/heta-compiler-linux-arm64.tar.gz"
 [[heta_app]]
 arch = "x86_64"
-git-tree-sha1 = "a4a342b6a86e685563f92d846169972311e274b4"
+git-tree-sha1 = "3a25f162db2d5ee0653100cd330e343cf096a0fd"
 os = "windows"
 
     [[heta_app.download]]
-    sha256 = "0d5de3655a7c55b6855d3c3b1fc171730b568aede4108d1dfe3e0f1672970263"
-    url = "https://github.com/hetalang/heta-compiler/releases/download/v0.12.4/heta-compiler-windows-x64.tar.gz"
+    sha256 = "59975f2cc1ba545a580bb27745db0cdd2b2685b35f5ae604adab3a744b6deaa9"
+    url = "https://github.com/hetalang/heta-compiler/releases/download/v0.12.5/heta-compiler-windows-x64.tar.gz"
 [[heta_app]]
 arch = "x86_64"
-git-tree-sha1 = "3f3c03ea0c9bc36df864a50c41eb140ab2ee1d04"
+git-tree-sha1 = "7b034a1f4ddca0dbec0c65784fa7325331efe88b"
 os = "macos"
 
     [[heta_app.download]]
-    sha256 = "bb1efd835b89485020e2e186ce30b29af9c6348b36fe5941c64f6974d8160eaa"
-    url = "https://github.com/hetalang/heta-compiler/releases/download/v0.12.4/heta-compiler-macos-x64.tar.gz"
+    sha256 = "5a938933ed75a3cdc71af365007b38043306e25bcb2e932d02625f1fb3a14919"
+    url = "https://github.com/hetalang/heta-compiler/releases/download/v0.12.5/heta-compiler-macos-x64.tar.gz"
 [[heta_app]]
 arch = "aarch64"
-git-tree-sha1 = "a25fbaf4c0b7aff45a15d946c9067c90a95acbe4"
+git-tree-sha1 = "da49eedb2c0b3ff88e15f624344baae1976a720c"
 os = "macos"
 
     [[heta_app.download]]
-    sha256 = "c88ada26b18cd790d557601bd564bc1d901bb202b842c2bf26a1cbead7821c24"
-    url = "https://github.com/hetalang/heta-compiler/releases/download/v0.12.4/heta-compiler-macos-arm64.tar.gz"
+    sha256 = "96784950b15aac8fbc393395ba66b0cdc9da0ad9991d050e5d5243d0c9954a09"
+    url = "https://github.com/hetalang/heta-compiler/releases/download/v0.12.5/heta-compiler-macos-arm64.tar.gz"
