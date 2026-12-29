@@ -29,6 +29,13 @@ end
 
 @testset "Event saving overrides" begin
   system = import_heta(_dynms_model_dir("11-time-switcher"))
+  for options in (NamedTuple(), (events_save=nothing,),
+                  (events_save=Dict{Symbol,Tuple{Bool,Bool}}(),),
+                  (events_save=Pair{Symbol,Tuple{Bool,Bool}}[],))
+    solution = solve(ODEProblem(system, (0, 30); options...), Tsit5(); save_everystep=false)
+    @test solution.t == [0.0, 30.0]
+    @test last(solution[:s2]) ≈ 4.0
+  end
   for positions in ((false, false), (true, false), (false, true), (true, true))
     problem = ODEProblem(system, (0, 30); events_save=Dict(:sw2 => positions))
     solution = solve(problem, Tsit5(); save_everystep=false)

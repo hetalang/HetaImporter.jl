@@ -381,7 +381,7 @@ function _heta_events_active(system::HetaODESystem, overrides)
 end
 
 function _heta_events_save(system::HetaODESystem, overrides)
-  positions = Dict(id => (true, true) for id in keys(merge_events(system.dynms)))
+  positions = Dict(id => (false, false) for id in keys(merge_events(system.dynms)))
   isnothing(overrides) && return positions
   overrides isa Union{AbstractDict,AbstractVector} || throw(ArgumentError(
     "events_save must be an AbstractDict or a vector of Symbol => (Bool, Bool) pairs.",
@@ -438,20 +438,18 @@ function _heta_vector_callbacks!(callbacks, system, active, positions)
   code = system.generated_code
   event_codes = merge(code.continuous_events, code.discrete_events)
   events = merge(system.dynms.continuous_events, system.dynms.discrete_events)
-  # rootfind and save_positions belong to the whole callback, not to an entry.
-  #= e.g. 
-  groups = OrderedDict(
-    (true,  (true, true))   => [:sw1, :sw2],
-    (true,  (false, false)) => [:sw3],
-    (false, (true, true))   => [:sw4],
-  )
-  =#
-  groups = OrderedDict{Tuple{Bool,Tuple{Bool,Bool}},Vector{Symbol}}()
+  # Keep simultaneous events together regardless of saving preferences.
+  # SciML owns saving for the whole callback; any active member can enable it.
+  groups = OrderedDict{Bool,Vector{Symbol}}()
   for id in keys(event_codes)
     active[id] || continue
-    push!(get!(groups, (events[id].rootfind, positions[id]), Symbol[]), id)
+    push!(get!(groups, events[id].rootfind, Symbol[]), id)
   end
-  for ((rootfind, save_positions), ids) in groups
+  for (rootfind, ids) in groups
+    save_positions = (
+      any(id -> positions[id][1], ids),
+      any(id -> positions[id][2], ids),
+    )
     condition! = HetaVectorCondition(_heta_runtime_function(
       _heta_vector_condition_function(system.dynms, [events[id] for id in ids]),
     ))
@@ -590,7 +588,17 @@ retain their DynMS `active` defaults. The system and its defaults are not mutate
 
 `events_save` accepts a dictionary or vector of `Symbol => (Bool, Bool)` pairs
 to control saving immediately before and after each event, respectively.
-Unspecified events retain `(true, true)`. 
+Unspecified events use `(false, false)`, including when `events_save` is omitted,
+`nothing`, or an empty collection. These flags control additional event saves;
+events still execute and ordinary solver saving remains controlled by `saveat`,
+`save_everystep`, and the other solver options.
+
+Continuous and condition-based events with the same rootfinding mode share a
+vector callback. Its saving flags are the componentwise OR of the flags of all
+active events in that group. Consequently, a save requested by any member applies
+whenever the group fires, even if that member does not trigger. Simultaneous
+effects are saved as one batch, before and/or after all effects. Time events
+retain independent saving flags.
 
 The `u0` and `callback` keywords cannot be supplied; initial conditions and
 callbacks are constructed from the model.

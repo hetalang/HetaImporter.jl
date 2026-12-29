@@ -72,9 +72,22 @@ problem = ODEProblem(sys, (0.0, 100.0);
 ```
 
 Each value is a `(save_before, save_after)` tuple of `Bool`s, passed to the
-event callback's `save_positions`. Unspecified events use `(true, true)`;
+event callback's `save_positions`. Unspecified events use `(false, false)`;
 `nothing` or an empty collection uses all defaults. Keys must name existing
-events, and duplicate names in a pair vector are rejected. 
+events, and duplicate names in a pair vector are rejected. These settings control
+additional event saves, not whether events execute. Ordinary solver saving via
+`saveat`, `save_everystep`, and other solver options is unaffected.
+
+Continuous and condition-based events with the same rootfinding mode share one
+vector callback so that simultaneous events are processed together. The callback
+uses the componentwise OR of its active events' saving flags: any `true` enables
+that save for the whole group, and all `false` leaves it disabled. For example,
+`(true, false)` and `(false, true)` combine to `(true, true)`. These flags apply
+whenever any event in the group fires, even if the event requesting the save does
+not trigger. Simultaneous effects produce one save before and/or after the whole
+batch, rather than saves between individual effects. 
+Higher-level applications
+can implement their own defaults by passing explicit settings for every event.
 
 Override selected tunable parameters with a dictionary or a vector of pairs:
 
